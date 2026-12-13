@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Descubre Orce · Geoparque de Granada</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías editoriales y limpias: Fraunces (títulos) + Plus Jakarta Sans (lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            caliza: {
+              50: '#FAF8F5',
+              100: '#F3EFE8',
+              200: '#E6DFD3',
+              300: '#D4C8B4',
+              800: '#3D372E',
+              900: '#26221C',
+            },
+            terracota: {
+              50: '#FDF6F3',
+              100: '#FAE8E0',
+              500: '#C86D51',
+              600: '#B55B40',
+              700: '#964730',
+            },
+            olivo: {
+              50: '#F4F6F1',
+              100: '#E4E9DD',
+              600: '#556B45',
+              700: '#425435',
+              800: '#313F27',
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Configuración mobile-first con altura exacta de ventana y barra inferior permanente */
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #EAE4D9;
+      color: #26221C;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ocultar barras de scroll horizontales */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animaciones suaves de transición */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    /* Padding seguro para dispositivos móviles con barra gestual inferior */
+    .safe-bottom-nav {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Estilos limpios de impresión / generación PDF de la ficha de ruta */
+    @media print {
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+      #app-shell, #detail-modal, #toast, nav {
+        display: none !important;
+      }
+      #print-sheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center">
+
+  <!-- Contenedor principal tipo App Móvil con altura exacta h-[100dvh] -->
+  <div id="app-shell" class="w-full max-w-md h-[100dvh] sm:h-[92dvh] sm:max-h-[860px] bg-caliza-50 sm:rounded-[2.25rem] sm:border sm:border-caliza-300/80 sm:shadow-2xl flex flex-col relative overflow-hidden">
+
+    <!-- CABECERA SUPERIOR FIJA (CENTRADA EN ORCE) -->
+    <header class="shrink-0 bg-caliza-50/95 backdrop-blur-md border-b border-caliza-200 px-4 pt-3.5 pb-3 z-30">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="inline-flex items-center gap-1.5 bg-olivo-100 text-olivo-800 border border-olivo-200/80 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-olivo-600"></span>
+          Altiplano · Geoparque de Granada
+        </span>
+
+        <button type="button" onclick="openInfoModal()" aria-label="Información de la guía" class="w-8 h-8 rounded-full bg-caliza-100 border border-caliza-200 flex items-center justify-center text-caliza-800 hover:bg-caliza-200 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-end justify-between">
+        <div>
+          <p id="header-subtitle" class="text-[11px] font-semibold uppercase tracking-widest text-terracota-600">Monumentos y Prehistoria</p>
+          <h1 id="header-title" class="font-serif text-2xl font-bold text-caliza-900 leading-tight">Descubre Orce</h1>
+        </div>
+        <span id="header-counter" class="text-xs font-medium text-caliza-800/75 bg-caliza-100 px-2.5 py-1 rounded-xl border border-caliza-200">
+          8 enclaves
+        </span>
+      </div>
+    </header>
+
+    <!-- ÁREA DE CONTENIDO CON SCROLL INTERNO INDEPENDIENTE -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto px-4 pt-4 pb-28 space-y-5">
+      <!-- Se renderiza dinámicamente según la pestaña activa -->
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA EN TODO MOMENTO (4 PESTAÑAS) -->
+    <nav aria-label="Navegación principal" class="fixed sm:absolute bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-caliza-200 px-2 pt-2 safe-bottom-nav z-40 shadow-[0_-4px_20px_rgba(38,34,28,0.07)]">
+      <div class="grid grid-cols-4 gap-1">
+        <!-- Tab 1: Monumentos -->
+        <button type="button" onclick="switchTab('monumentos')" id="nav-monumentos" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 12h.01M15 12h.01" />
+          </svg>
+          <span class="text-[11px] font-semibold tracking-tight">Monumentos</span>
+        </button>
+
+        <!-- Tab 2: Actividades -->
+        <button type="button" onclick="switchTab('actividades')" id="nav-actividades" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+          </svg>
+          <span class="text-[11px] font-semibold tracking-tight">Actividades</span>
+        </button>
+
+        <!-- Tab 3: Fiestas -->
+        <button type="button" onclick="switchTab('fiestas')" id="nav-fiestas" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-[11px] font-semibold tracking-tight">Fiestas</span>
+        </button>
+
+        <!-- Tab 4: Guía -->
+        <button type="button" onclick="switchTab('guia')" id="nav-guia" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="text-[11px] font-semibold tracking-tight">Guía</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MODAL DE DETALLE (MONUMENTOS / FIESTAS / INFO) -->
+    <div id="detail-modal" onclick="if(event.target === this) closeModal()" class="hidden absolute inset-0 z-50 bg-caliza-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-3">
+      <div id="detail-modal-card" class="bg-caliza-50 w-full max-h-[92%] sm:max-h-[88%] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-caliza-200 flex flex-col overflow-hidden animate-view">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-caliza-200 bg-caliza-50 sticky top-0 z-10">
+          <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-terracota-100 text-terracota-700">Ficha</span>
+          <button type="button" onclick="closeModal()" aria-label="Cerrar ficha" class="w-8 h-8 rounded-full bg-caliza-200/70 hover:bg-caliza-300 flex items-center justify-center text-caliza-900 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="overflow-y-auto p-4 space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST FLOTANTE -->
+    <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-200 fixed sm:absolute bottom-24 left-4 right-4 z-50 flex justify-center">
+      <div id="toast-msg" class="bg-caliza-900 text-caliza-50 text-xs font-medium px-4 py-2.5 rounded-2xl shadow-lg text-center max-w-xs"></div>
+    </div>
+
+  </div>
+
+  <!-- HOJA OCULTA PARA IMPRESIÓN / PDF DE RUTAS -->
+  <div id="print-sheet" class="hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BASE DE DATOS DE CONTENIDOS (CARPETA OFICIAL fotos/)
+    // =========================================================================
+
+    const MONUMENTOS_DATA = [
+      {
+        id: 'mon-1',
+        categoria: 'Monumentos',
+        titulo: 'Alcazaba de las Siete Torres',
+        epoca: 'Fortaleza nazarí · Siglos XIII–XIV',
+        acceso: 'Consultar horarios en la Oficina de Turismo',
+        foto: 'fotos/alcazaba.jpg',
+        subtituloFoto: 'Torre del Homenaje y recinto fortificado medieval sobre el casco histórico.',
+        historia: 'Esta imponente fortaleza constituye el principal emblema defensivo medieval de Orce. Su recinto amurallado coronado por la monumental Torre del Homenaje —de planta cuadrada y fábrica de tapial y sillería— dominaba visualmente toda la vega y los caminos estratégicos del norte del Reino de Granada.',
+        curiosidad: 'Su nombre hace referencia a las siete torres que defendían el perímetro de la antigua medina fortificada. Durante siglos actuó como baluarte clave en la frontera nazarí frente a los reinos de Castilla y Murcia, formando parte de una red defensiva que protegía el acceso al interior de Granada.',
+        colorGradiente: 'from-amber-800/90 via-stone-700/80 to-stone-900/95'
+      },
+      {
+        id: 'mon-2',
+        categoria: 'Monumentos',
+        titulo: 'Palacio de los Segura',
+        epoca: 'Casa señorial · Siglos XVI–XVII',
+        acceso: 'Sede cultural y Oficina de Turismo (consultar horarios)',
+        foto: 'fotos/palacio-segura.jpg',
+        subtituloFoto: 'Patio porticado tradicional y arquitectura nobiliaria en la Plaza Nueva.',
+        historia: 'Construido tras la incorporación de Orce a la Corona de Castilla, este elegante edificio nobiliario refleja el esplendor de las familias hidalgas asentadas en la villa. Su fachada sobria da paso a un armonioso patio interior con columnas y galerías de madera.',
+        curiosidad: 'Hoy funciona como el auténtico corazón cultural y de acogida del municipio: alberga la Oficina de Turismo, salas de exposiciones y actos culturales en su patio, además de conservar antiguas leyendas populares sobre misterios y apariciones entre sus estancias.',
+        colorGradiente: 'from-orange-900/90 via-amber-800/80 to-stone-900/95'
+      },
+      {
+        id: 'mon-3',
+        categoria: 'Monumentos',
+        titulo: 'Iglesia de Santa María',
+        epoca: 'Templo mudéjar-renacentista · Siglo XVI',
+        acceso: 'Horario de culto y visitas concertadas',
+        foto: 'fotos/iglesia-santa-maria.jpg',
+        subtituloFoto: 'Templo parroquial erigido sobre la antigua mezquita mayor.',
+        historia: 'Edificada sobre el solar de la antigua mezquita mayor tras la conquista cristiana, la Iglesia Parroquial de Santa María combina la sobriedad exterior renacentista con la tradición constructiva mudéjar tan característica del Altiplano granadino.',
+        curiosidad: 'En su interior destaca la magnífica armadura de madera de tradición mudéjar que cubre la nave principal, así como un valioso patrimonio mueble e imaginería religiosa que protagoniza las principales procesiones del calendario festivo de Orce.',
+        colorGradiente: 'from-stone-700/90 via-amber-900/80 to-stone-950/95'
+      },
+      {
+        id: 'mon-4',
+        categoria: 'Monumentos',
+        titulo: 'Atalayas de la Umbría y del Salar',
+        epoca: 'Torres vigía nazaríes · Siglos XIII–XIV',
+        acceso: 'Exterior libre (entorno natural)',
+        foto: 'fotos/atalayas.jpg',
+        subtituloFoto: 'Torres cilíndricas de vigilancia óptica en las alturas del Altiplano.',
+        historia: 'Construidas en mampostería con planta circular y cuerpo macizo en su base, estas dos torres ópticas vigilaban los flancos estratégicos del territorio orcense: la Torre de la Umbría controlando las alturas meridionales y la Torre del Salar vigilando los pasos llanos y antiguas salinas.',
+        curiosidad: 'Formaban un sofisticado «telégrafo medieval»: ante cualquier movimiento de tropas fronterizas, los vigías encendían hogueras para emitir señales de humo durante el día y destellos de fuego por la noche, conectando visualmente en minutos con la Alcazaba de las Siete Torres.',
+        colorGradiente: 'from-amber-900/90 via-stone-800/80 to-neutral-950/95'
+      },
+      {
+        id: 'mon-5',
+        categoria: 'Monumentos',
+        titulo: 'Fuente de los Cuatro Caños',
+        epoca: 'Patrimonio hidráulico urbano · Centro histórico',
+        acceso: 'Acceso libre en pleno centro urbano (junto a Plaza Nueva)',
+        foto: 'fotos/cuatro-canos.jpg',
+        subtituloFoto: 'Emblemática fuente pública de piedra en el corazón del casco histórico.',
+        historia: 'Situada en pleno centro de Orce junto a la Plaza Nueva y el entorno monumental, la Fuente de los Cuatro Caños ha sido durante generaciones uno de los puntos neurálgicos de abastecimiento de agua potable para las viviendas y caballerías del municipio.',
+        curiosidad: 'Antes de la llegada del agua corriente a las casas, sus cuatro caños marcaban el ritmo cotidiano del pueblo: era punto obligado de encuentro vecinal para llenar cántaros, conversar al fresco y refrescarse tras las faenas agrícolas del campo.',
+        colorGradiente: 'from-teal-900/90 via-emerald-800/80 to-stone-900/95'
+      },
+      {
+        id: 'mon-6',
+        categoria: 'Prehistoria',
+        titulo: 'Centro de Interpretación Primeros Pobladores «José Gibert»',
+        epoca: 'Paleolítico Inferior · Más de 1,4 millones de años',
+        acceso: 'Consultar horarios en la Oficina de Turismo',
+        foto: 'fotos/centro-gibert.jpg',
+        subtituloFoto: 'Espacio museístico dedicado a la primera presencia humana en Europa.',
+        historia: 'Este espacio museístico permite comprender por qué Orce es considerado el «Olduvai de Europa», en referencia a la famosa garganta africana cuna de la humanidad. Hace más de un millón de años, esta cuenca estaba ocupada por un gran lago rodeado de sabana donde convivieron mamuts, hipopótamos, tigres dientes de sable y los primeros homínidos que llegaron a Europa.',
+        curiosidad: 'En sus vitrinas se explica cómo los investigadores reconstruyen aquel ecosistema prehistórico a partir de minúsculos indicios: desde las marcas de corte que dejaban las herramientas de piedra sobre los huesos hasta los coprolitos (excrementos fosilizados de hiena gigante) que revelan qué comían y cómo era el clima hace 1,4 millones de años.',
+        colorGradiente: 'from-stone-800/90 via-terracota-700/80 to-stone-950/95'
+      },
+      {
+        id: 'mon-7',
+        categoria: 'Prehistoria',
+        titulo: 'Yacimientos de Fuente Nueva y Venta Micena',
+        epoca: 'Pleistoceno Inferior · 1,4 a 1,6 millones de años',
+        acceso: 'Fuente Nueva visitable casi todo el año (consulta previa en Oficina de Turismo); Venta Micena en visitas guiadas',
+        foto: 'fotos/fuente-nueva-venta-micena.jpg',
+        subtituloFoto: 'Enclaves paleontológicos y arqueológicos de referencia mundial en el Geoparque.',
+        historia: 'A pocos kilómetros del casco urbano se sitúa uno de los conjuntos paleontológicos y arqueológicos más importantes de Eurasia. En enclaves como Fuente Nueva y Barranco León se han hallado miles de herramientas líticas talladas y restos humanos —como el célebre diente de leche del «Niño de Orce»— que demuestran la presencia humana más antigua conocida en Europa occidental.',
+        curiosidad: 'El hallazgo científico de este tesoro mundial comenzó gracias a la curiosidad de un vecino: Tomás, un pastor de la zona, llevaba tiempo fijándose en que por los terrenos de Venta Micena afloraban unas piedras extrañas que se parecían mucho a huesos. Cuando supo que el paleontólogo Josep Gibert estaba trabajando por la comarca, fue a comentarle lo que encontraba, destapando uno de los mayores yacimientos prehistóricos del planeta.',
+        colorGradiente: 'from-amber-950/90 via-orange-900/80 to-stone-950/95'
+      },
+      {
+        id: 'mon-8',
+        categoria: 'Prehistoria',
+        titulo: 'Cerro de la Virgen',
+        epoca: 'Edad del Cobre / Calcolítico (~2500–1800 a. C.) y Ermita',
+        acceso: 'Exterior libre; visitas guiadas al yacimiento según programación',
+        foto: 'fotos/cerro-virgen.jpg',
+        subtituloFoto: 'Poblado fortificado prehistórico sobre la vega y Ermita de la Virgen de la Cabeza.',
+        historia: 'Sobre este promontorio estratégico que domina la vega del río Orce se asentó hace más de cuatro mil años una próspera comunidad de la Edad del Cobre (culturas de Los Millares y El Argar). Sus habitantes levantaron murallas de piedra, viviendas circulares y un complejo sistema de acequias para aprovechar el agua.',
+        curiosidad: 'En lo alto de este mismo cerro histórico se alza hoy la Ermita de la Virgen de la Cabeza, protagonista de una de las citas más queridas del pueblo: cada último domingo de mayo, los vecinos suben en peregrinación desde Orce acompañando a la imagen y pasan el día comiendo y conviviendo en el campo alrededor de la ermita.',
+        colorGradiente: 'from-olivo-800/90 via-amber-800/80 to-stone-900/95'
+      }
+    ];
+
+    const FIESTAS_DATA = [
+      {
+        id: 'fies-1',
+        fechaBadge: 'Enero · Ciclo de Invierno',
+        titulo: 'Fiestas de San Antón y San Sebastián',
+        escenario: 'Ermitas de San Antón y San Sebastián, Iglesia de Santa María y calles de Orce',
+        resumen: 'La manifestación cultural más identitaria de Orce, documentadas desde 1639, con soldadesca, danzantes, el Cascaborras, el Paje y escenificaciones tradicionales.',
+        historia: 'Celebradas de forma conjunta cada mes de enero en honor a San Antón y San Sebastián, estas fiestas entrelazan la devoción popular con la tradición de las antiguas milicias concejiles, las soldadescas y el teatro simbólico transmitido de generación en generación desde al menos 1639.',
+        claves: [
+          'El Cascaborras: personaje central que simboliza principalmente al demonio, acompañando y dinamizando la comitiva por las calles del pueblo.',
+          'Los Danzantes de San Antón: representan las tentaciones que San Antón sufrió en el desierto, ejecutando mudanzas y bailes rituales al son de la música tradicional.',
+          'El Paje: figura infantil que simboliza la inocencia de las fiestas dentro del ceremonial de la soldadesca.',
+          'Soldadesca y representación (víspera de San Sebastián, 19 de enero): desfile con Soldados, Alférez y mandos junto al asalto simbólico y recuperación tradicional.'
+        ],
+        curiosidad: 'Aunque la fiesta cuenta con casi cuatro siglos de historia documentada, la participación de la mujer comenzó de forma tímida en los años 70 del siglo XX y se normalizó en los años 90 tanto en la soldadesca como en las escenificaciones, debutando la primera mujer como danzante de San Antón a principios de esa década.',
+        foto: 'fotos/san-anton.jpg',
+        colorGradiente: 'from-terracota-700/90 via-amber-800/80 to-stone-900/95'
+      },
+      {
+        id: 'fies-mercado-medieval',
+        fechaBadge: 'Primer domingo de Agosto',
+        titulo: 'Mercado Medieval de Orce',
+        escenario: 'Plaza Nueva, entorno de la Alcazaba y calles del centro histórico',
+        resumen: 'Ambientación histórica en el casco monumental con puestos artesanales, espectáculos con zancudos, música en vivo y comida.',
+        historia: 'Cada primer domingo de agosto, el centro histórico de Orce viaja atrás en el tiempo aprovechando el marco incomparable de su arquitectura tradicional y su fortaleza fronteriza para llenar plazas y calles de color, oficios antiguos y animación para vecinos y visitantes.',
+        claves: [
+          'Puestos artesanales: mercaderes y artesanos con productos tradicionales, cerámica, cuero, esparto y elaboraciones locales.',
+          'Espectáculos callejeros y zancudos: pasacalles teatrales, malabares y personajes medievales que recorren el recinto.',
+          'Música en vivo y gastronomía: ambientación musical de época acompañada de tabernas, comida tradicional y propuestas para disfrutar en familia.'
+        ],
+        curiosidad: 'Su celebración el primer domingo de agosto sirve como antesala festiva del verano orcense, aprovechando el regreso de numerosas familias y turistas al Altiplano para dar vida al entorno de la Alcazaba y el Palacio de los Segura.',
+        foto: 'fotos/mercado-medieval.jpg',
+        colorGradiente: 'from-amber-700/90 via-red-900/80 to-stone-900/95'
+      },
+      {
+        id: 'fies-2',
+        fechaBadge: '26 y 27 de Diciembre',
+        titulo: 'Ánimas Benditas',
+        escenario: 'Calles y viviendas de todo el casco urbano',
+        resumen: 'Rondalla tradicional que recorre todas las casas pidiendo aguinaldo entre rezos, coplas populares, mantecados y mistela.',
+        historia: 'Los días 26 y 27 de diciembre, una agrupación de música tradicional tipo rondalla recorre puerta por puerta todas las casas de Orce pidiendo el aguinaldo para las Ánimas Benditas. Al abrir la puerta, los vecinos eligen entre escuchar un rezo tradicional o que la rondalla les cante una copla popular.',
+        claves: [
+          'Rezo o copla a elección de cada familia: interacción cercana y personalizada en cada hogar.',
+          'Convivencia y hospitalidad: las familias ofrecen mantecados, roscos de vino y bebidas típicas como la mistela o el licor café.',
+          'Destino del aguinaldo: los donativos recogidos se destinan al mantenimiento del culto y a una comida de hermandad de los participantes.'
+        ],
+        curiosidad: 'Constituye uno de los ejemplos mejor conservados de música de cuestación tradicional en el sureste peninsular, manteniendo vivo el vínculo comunitario en pleno invierno.',
+        foto: 'fotos/animas.jpg',
+        colorGradiente: 'from-amber-900/90 via-stone-800/80 to-stone-950/95'
+      },
+      {
+        id: 'fies-3',
+        fechaBadge: '28 de Diciembre',
+        titulo: 'Santos Inocentes',
+        escenario: 'Plazas y calles principales de Orce',
+        resumen: 'Jornada de sátira y humor popular en la que los Inocentes toman el mando simbólico del pueblo e imponen multas divertidas.',
+        historia: 'Cada 28 de diciembre el humor irreverente toma las calles de Orce. Los «Inocentes» asumen simbólicamente la autoridad local y recorren el municipio poniendo multas humorísticas por cualquier motivo o excusa ingeniosa a vecinos y visitantes.',
+        claves: [
+          'Multas simbólicas por cualquier motivo: nadie escapa al ingenio de los Inocentes.',
+          'Calabozo festivo: quien se niega a pagar la multa simbólica es conducido entre risas al calabozo hasta que abona su «sanción».'
+        ],
+        curiosidad: 'Esta tradición convierte el casco urbano en un teatro callejero espontáneo donde el visitante pasa rápidamente de espectador a protagonista.',
+        foto: 'fotos/inocentes.jpg',
+        colorGradiente: 'from-red-900/90 via-amber-800/80 to-stone-950/95'
+      },
+      {
+        id: 'fies-4',
+        fechaBadge: 'Jueves anterior al Miércoles de Ceniza',
+        titulo: 'Jueves Lardero',
+        escenario: 'Parajes naturales, cortijos y entorno de la vega de Orce',
+        resumen: 'Día tradicional de campo y convivencia entre familias y amigos como antesala de la Cuaresma.',
+        historia: 'Siguiendo la costumbre ancestral previa al inicio de la Cuaresma, los vecinos de Orce salen en cuadrillas de familiares y amigos a disfrutar de una jornada campestre compartiendo comida casera y productos de la matanza al aire libre.',
+        claves: [
+          'Gastronomía de campo: embutidos caseros, tortillas, hornazos y platos compartidos en el entorno natural.',
+          'Encuentro intergeneracional: jornada de ocio al aire libre que reúne a todas las edades.'
+        ],
+        curiosidad: 'El término «lardero» procede del latín lardarius (tocino), haciendo referencia a la última gran comida festiva con carne antes del periodo cuaresmal.',
+        foto: 'fotos/jueves-lardero.jpg',
+        colorGradiente: 'from-olivo-800/90 via-emerald-800/80 to-stone-900/95'
+      },
+      {
+        id: 'fies-5',
+        fechaBadge: 'Último domingo de Mayo',
+        titulo: 'Romería de la Virgen de la Cabeza',
+        escenario: 'Desde la Iglesia de Santa María hasta el Cerro de la Virgen',
+        resumen: 'Peregrinación festiva hasta la ermita situada sobre el yacimiento calcolítico para pasar el día de convivencia en el campo.',
+        historia: 'Cada último domingo de mayo, Orce acompaña en romería a la imagen de la Virgen de la Cabeza desde el casco urbano hasta su ermita en lo alto del Cerro de la Virgen, donde vecinos y visitantes pasan toda la jornada comiendo y conviviendo en el campo.',
+        claves: [
+          'Subida en romería por la vega: ambiente festivo con música, carrozas y acompañamiento vecinal.',
+          'Día de campo junto a la ermita: comida familiar y vecinal con vistas panorámicas sobre toda la cuenca de Orce.'
+        ],
+        curiosidad: 'La romería une devoción popular y patrimonio milenario, ya que la ermita se asienta exactamente sobre el poblado fortificado de la Edad del Cobre.',
+        foto: 'fotos/romeria-virgen.jpg',
+        colorGradiente: 'from-emerald-800/90 via-olivo-700/80 to-stone-900/95'
+      },
+      {
+        id: 'fies-6',
+        fechaBadge: 'Mediados de Agosto',
+        titulo: 'Fiestas Patronales de Agosto',
+        escenario: 'Plaza Nueva, recinto ferial y calles de Orce',
+        resumen: 'Las grandes fiestas del verano en honor a la Virgen de los Dolores y San Roque con verbenas, encierros y reencuentro vecinal.',
+        historia: 'Son los días de mayor bullicio y alegría del año en Orce. Las plazas y calles se llenan de actividades culturales, deportivas, verbenas nocturnas, actos religiosos y tradicionales encierros en honor a la Virgen de los Dolores y San Roque.',
+        claves: [
+          'Reencuentro de verano: el pueblo multiplica su población con el regreso de familias y amigos que residen fuera.',
+          'Verbenas y festejos populares: programación continua para todas las edades durante varios días.'
+        ],
+        curiosidad: 'Antiguamente estas fiestas se celebraban en septiembre, pero se trasladaron a agosto para facilitar la asistencia de los numerosos vecinos que emigraban temporalmente a trabajar en campañas agrícolas como la vendimia.',
+        foto: 'fotos/fiestas-agosto.jpg',
+        colorGradiente: 'from-terracota-600/90 via-amber-700/80 to-stone-900/95'
+      },
+      {
+        id: 'fies-7',
+        fechaBadge: 'Septiembre',
+        titulo: 'Feria Ecológica y Feria Chica',
+        escenario: 'Centro urbano y espacios expositivos de Orce',
+        resumen: 'Muestra dedicada a la agricultura ecológica, la ganadería sostenible y el recuerdo de la antigua feria de septiembre.',
+        historia: 'Durante el mes de septiembre Orce celebra su Feria Ecológica junto a la tradicional «Feria Chica», poniendo en valor los productos de la tierra, la ganadería extensiva del cordero segureño y los saberes sostenibles del Altiplano.',
+        claves: [
+          'Puestos de productores locales y artesanía: degustaciones, venta directa y talleres divulgativos.',
+          'Feria Chica: jornada festiva que mantiene viva la memoria del antiguo calendario ferial de septiembre.'
+        ],
+        curiosidad: 'La denominación «Feria Chica» nació precisamente tras el traslado de las fiestas mayores a agosto, conservando así una cita festiva propia en el mes de septiembre.',
+        foto: 'fotos/feria-ecologica.jpg',
+        colorGradiente: 'from-olivo-700/90 via-amber-800/80 to-stone-900/95'
+      }
+    ];
+
+    const RUTAS_DATA = [
+      {
+        id: 'ruta-salar',
+        titulo: 'Torre Atalaya El Salar (Orce)',
+        modalidad: 'Senderismo',
+        distancia: '12,43 km',
+        desnivel: '+125 m / -125 m',
+        altitud: '973 m / 895 m',
+        dificultad: 'Fácil',
+        tipo: 'Circular',
+        tiempo: '3 h – 3 h 30 min',
+        wikilocUrl: 'https://es.wikiloc.com/rutas-senderismo/torre-atalaya-el-salar-orce-granada-183987953',
+        alerta: 'Estar muy pendiente de las indicaciones y del track GPS, ya que existen tramos donde no hay camino definido.',
+        descripcion: 'Recorrido circular que parte de Orce por caminos rurales tradicionales del Altiplano hasta alcanzar la Torre del Salar, una atalaya cilíndrica nazarí (siglos XIII–XIV) que vigilaba los pasos llanos y antiguas salinas en conexión visual con la Alcazaba.',
+        consejos: 'Llevar al menos 1,5 L de agua por persona (no hay fuentes en el trayecto), protección solar y salir temprano en verano.'
+      },
+      {
+        id: 'ruta-virgen',
+        titulo: 'Desde Orce hasta el Cerro de la Virgen de la Cabeza',
+        modalidad: 'Senderismo',
+        distancia: '4,15 km (solo ida)',
+        desnivel: '+22 m / -44 m',
+        altitud: '940 m / 889 m',
+        dificultad: 'Fácil',
+        tipo: 'Solo ida (8,3 km ida y vuelta)',
+        tiempo: '1 h – 1 h 15 min (solo ida)',
+        wikilocUrl: 'https://es.wikiloc.com/rutas-senderismo/ruta-11-desde-orce-hasta-centro-de-interpretacion-cerro-de-la-virgen-de-la-cabeza-orce-47196591',
+        alerta: 'Recorrido lineal de solo ida (4,15 km). Si regresas a pie por el mismo trazado completarás unos 8,3 km en total. Consultar visitas guiadas al yacimiento en la Oficina de Turismo.',
+        descripcion: 'Paseo cómodo y accesible ideal para familias que conecta el casco urbano de Orce con la vega y culmina en el Cerro de la Virgen, donde conviven el yacimiento calcolítico de hace más de 4.000 años y la Ermita de la Virgen de la Cabeza.',
+        consejos: 'Apta durante todo el año con calzado cómodo de paseo, gorra y agua.'
+      },
+      {
+        id: 'ruta-mimbrera',
+        titulo: 'Mimbrera · Cortijo Cueva Don Bruno',
+        modalidad: 'Senderismo',
+        distancia: '7,53 km',
+        desnivel: '+59 m / -59 m',
+        altitud: '930 m / 872 m',
+        dificultad: 'Fácil',
+        tipo: 'Circular',
+        tiempo: '1 h 45 min – 2 h',
+        wikilocUrl: 'https://es.wikiloc.com/rutas-senderismo/mimbrera-fuencaliente-cueva-d-bruno-cementerio-y-mimbrera-142211521',
+        alerta: 'Precaución al cruzar la carretera en un tramo del recorrido; extrema el cuidado y asegúrate de tener buena visibilidad (especialmente con niños).',
+        descripcion: 'Itinerario circular que arranca junto al entorno fluvial de La Mimbrera, avanza por caminos de vega hacia el paraje del Cortijo Cueva Don Bruno mostrando la arquitectura tradicional del Altiplano y regresa por la zona del cementerio.',
+        consejos: 'Respetar la señalización en el cruce de carretera, llevar agua y evitar las horas centrales de calor en verano.'
+      }
+    ];
+
+    const EVENTOS_INICIALES = [
+      {
+        id: 'ev-1',
+        fecha: '2026-12-26',
+        titulo: 'Rondalla de las Ánimas Benditas (Día 1)',
+        hora: 'Desde las 16:00 h',
+        lugar: 'Calles y viviendas de Orce',
+        categoria: 'Tradición',
+        descripcion: 'Recorrido puerta por puerta pidiendo el aguinaldo con rezos o coplas tradicionales, mantecados y mistela.'
+      },
+      {
+        id: 'ev-2',
+        fecha: '2026-12-27',
+        titulo: 'Rondalla de las Ánimas Benditas (Día 2)',
+        hora: 'Desde las 16:00 h',
+        lugar: 'Calles y viviendas de Orce',
+        categoria: 'Tradición',
+        descripcion: 'Segunda jornada de cuestación tradicional por los barrios de Orce.'
+      },
+      {
+        id: 'ev-3',
+        fecha: '2026-12-28',
+        titulo: 'Fiesta de los Santos Inocentes',
+        hora: 'Todo el día',
+        lugar: 'Plaza Nueva y calles del centro',
+        categoria: 'Fiesta Popular',
+        descripcion: 'Toma simbólica del municipio por los Inocentes con multas humorísticas y calabozo festivo.'
+      },
+      {
+        id: 'ev-4',
+        fecha: '2027-01-17',
+        titulo: 'Festividad de San Antón · Soldadesca y Danzantes',
+        hora: '11:30 h',
+        lugar: 'Ermita de San Antón y casco histórico',
+        categoria: 'Fiestas Patronales',
+        descripcion: 'Desfile de la soldadesca, el Cascaborras, los Danzantes y el Paje en honor a San Antón.'
+      },
+      {
+        id: 'ev-5',
+        fecha: '2027-01-19',
+        titulo: 'Víspera de San Sebastián · Representación Tradicional',
+        hora: '16:30 h',
+        lugar: 'Calles de Orce y Ermita de San Sebastián',
+        categoria: 'Fiestas Patronales',
+        descripcion: 'Escenificación tradicional con la soldadesca, el Cascaborras y los Danzantes.'
+      },
+      {
+        id: 'ev-6',
+        fecha: '2027-01-20',
+        titulo: 'Festividad de San Sebastián',
+        hora: '12:00 h',
+        lugar: 'Iglesia de Santa María y Ermita de San Sebastián',
+        categoria: 'Fiestas Patronales',
+        descripcion: 'Procesión, soldadesca y bailes tradicionales en honor a San Sebastián.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN Y UTILIDADES
+    // =========================================================================
+
+    function handleImageFallback(img, src) {
+      const attempt = parseInt(img.dataset.attempt || '0', 10);
+      const base = src.replace(/\.[^/.]+$/, '');
+      const candidates = [base + '.jpeg', base + '.JPG', base + '.JPEG', base + '.png'];
+      if (attempt < candidates.length) {
+        img.dataset.attempt = String(attempt + 1);
+        img.src = candidates[attempt];
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    let currentTab = 'monumentos';
+    let currentFilter = 'Todos';
+
+    let calYear = 2026;
+    let calMonth = 11; // 11 = Diciembre
+    let selectedDateStr = '2026-12-26';
+    let eventosList = [...EVENTOS_INICIALES];
+    let agendaSynced = false;
+
+    const GOOGLE_SHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRQsgRk0O34OeDoI3yzsmzrpYjg9e_x0PMp7JsXP_nI4FX1KQmoMmxzNFGSYemj_mbYxCNpzCxfzFgn/pub?output=csv';
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function normalizeSheetDate(raw) {
+      const clean = (raw || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
+      const dmy = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) {
+        return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+      }
+      return '';
+    }
+
+    async function loadEventsFromGoogleSheets() {
+      try {
+        const cacheBuster = (GOOGLE_SHEETS_CSV_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(GOOGLE_SHEETS_CSV_URL + cacheBuster);
+        if (!res.ok) return;
+        const text = await res.text();
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        if (lines.length < 2) return;
+
+        const headers = parseCsvLine(lines[0]).map(h =>
+          h.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        );
+        const idxFecha = headers.findIndex(h => h.includes('fecha'));
+        const idxTitulo = headers.findIndex(h => h.includes('titulo'));
+        const idxHora = headers.findIndex(h => h.includes('hora'));
+        const idxLugar = headers.findIndex(h => h.includes('lugar'));
+        const idxCat = headers.findIndex(h => h.includes('cat'));
+        const idxDesc = headers.findIndex(h => h.includes('desc'));
+
+        const parsedEvents = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          const fecha = normalizeSheetDate(cols[idxFecha >= 0 ? idxFecha : 0]);
+          const titulo = (cols[idxTitulo >= 0 ? idxTitulo : 1] || '').trim();
+          if (!fecha || !titulo) continue;
+
+          parsedEvents.push({
+            id: 'gs-' + i,
+            fecha,
+            titulo,
+            hora: (cols[idxHora >= 0 ? idxHora : 2] || 'Consultar horario').trim(),
+            lugar: (cols[idxLugar >= 0 ? idxLugar : 3] || 'Orce').trim(),
+            categoria: (cols[idxCat >= 0 ? idxCat : 4] || 'Actividad').trim(),
+            descripcion: (cols[idxDesc >= 0 ? idxDesc : 5] || '').trim()
+          });
+        }
+
+        if (parsedEvents.length > 0) {
+          eventosList = parsedEvents;
+          agendaSynced = true;
+          if (currentTab === 'actividades') renderCurrentTab();
+        }
+      } catch (e) {
+        // Mantiene EVENTOS_INICIALES si no hay conexión o la hoja está vacía
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-olivo-50', 'text-olivo-700');
+        btn.classList.add('text-caliza-800/65', 'hover:text-caliza-900');
+      });
+      const activeBtn = document.getElementById('nav-' + tab);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-caliza-800/65', 'hover:text-caliza-900');
+        activeBtn.classList.add('bg-olivo-50', 'text-olivo-700');
+      }
+
+      const subEl = document.getElementById('header-subtitle');
+      const titleEl = document.getElementById('header-title');
+      const countEl = document.getElementById('header-counter');
+
+      if (tab === 'monumentos') {
+        subEl.textContent = 'Monumentos y Prehistoria';
+        titleEl.textContent = 'Descubre Orce';
+        countEl.textContent = '8 enclaves';
+      } else if (tab === 'actividades') {
+        subEl.textContent = 'Naturaleza, Deporte y Agenda';
+        titleEl.textContent = 'Actividades';
+        countEl.textContent = '3 rutas + agenda';
+      } else if (tab === 'fiestas') {
+        subEl.textContent = 'Cultura viva y folclore';
+        titleEl.textContent = 'Fiestas y Tradición';
+        countEl.textContent = '8 celebraciones';
+      } else if (tab === 'guia') {
+        subEl.textContent = 'Información al visitante';
+        titleEl.textContent = 'Guía Práctica';
+        countEl.textContent = 'Orce · 112';
+      }
+
+      document.getElementById('main-scroll').scrollTop = 0;
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      const container = document.getElementById('main-scroll');
+      if (currentTab === 'monumentos') renderMonumentos(container);
+      else if (currentTab === 'actividades') renderActividades(container);
+      else if (currentTab === 'fiestas') renderFiestas(container);
+      else if (currentTab === 'guia') renderGuia(container);
+    }
+
+    // =========================================================================
+    // 3. PESTAÑA 1: MONUMENTOS Y PREHISTORIA
+    // =========================================================================
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      renderCurrentTab();
+    }
+
+    function renderMonumentos(container) {
+      const categorias = ['Todos', 'Monumentos', 'Prehistoria'];
+      const filtrados = currentFilter === 'Todos'
+        ? MONUMENTOS_DATA
+        : MONUMENTOS_DATA.filter(m => m.categoria === currentFilter);
+
+      container.innerHTML = `
+        <div class="animate-view space-y-4">
+          <!-- Filtros rápidos -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            ${categorias.map(cat => {
+              const active = currentFilter === cat;
+              return `<button type="button" onclick="setFilter('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+                active
+                  ? 'bg-terracota-600 text-white border-terracota-600 shadow-xs'
+                  : 'bg-white text-caliza-800 border-caliza-200 hover:bg-caliza-100'
+              }">${cat}</button>`;
+            }).join('')}
+          </div>
+
+          <!-- Listado de tarjetas -->
+          <div class="space-y-4">
+            ${filtrados.map((item, idx) => `
+              <article onclick="openMonumentoModal('${item.id}')" class="group bg-white rounded-3xl border border-caliza-200/90 shadow-xs hover:shadow-md transition overflow-hidden cursor-pointer">
+                <div class="relative h-44 w-full overflow-hidden bg-gradient-to-br ${item.colorGradiente}">
+                  <img src="${item.foto}" alt="${item.titulo}" loading="lazy" onerror="handleImageFallback(this, '${item.foto}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none"></div>
+                  <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-black/45 text-white backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/15">
+                      ${item.categoria}
+                    </span>
+                    <span class="text-[11px] font-semibold text-white/90 bg-black/35 px-2 py-0.5 rounded-full">#0${idx + 1}</span>
+                  </div>
+                  <p class="absolute bottom-2.5 left-3.5 right-3.5 text-[11px] text-white/95 line-clamp-1 pointer-events-none">
+                    ${item.subtituloFoto}
+                  </p>
+                </div>
+
+                <div class="p-4">
+                  <p class="text-[11px] font-semibold text-terracota-600 mb-0.5">${item.epoca}</p>
+                  <h2 class="font-serif text-lg font-bold text-caliza-900 leading-snug mb-1.5 group-hover:text-terracota-700 transition">
+                    ${item.titulo}
+                  </h2>
+                  <p class="text-xs text-caliza-800/80 line-clamp-2 leading-relaxed mb-3">
+                    ${item.historia}
+                  </p>
+                  <div class="flex items-center justify-between pt-2.5 border-t border-caliza-100">
+                    <span class="text-[11px] text-caliza-800/75 truncate max-w-[68%]">📍 ${item.acceso}</span>
+                    <span class="text-xs font-bold text-olivo-700 inline-flex items-center gap-1">
+                      Leer ficha
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openMonumentoModal(id) {
+      const item = MONUMENTOS_DATA.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-badge').textContent = `${item.categoria} · Orce`;
+      const body = document.getElementById('modal-body');
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <p class="text-xs font-semibold text-terracota-600">${item.epoca}</p>
+            <h2 class="font-serif text-2xl font-bold text-caliza-900 leading-tight mt-0.5">${item.titulo}</h2>
+          </div>
+
+          <div class="relative w-full h-52 rounded-2xl overflow-hidden border border-caliza-200 bg-gradient-to-br ${item.colorGradiente}">
+            <img src="${item.foto}" alt="${item.titulo}" onerror="handleImageFallback(this, '${item.foto}')" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="bg-white rounded-2xl p-3.5 border border-caliza-200 flex items-start gap-2.5">
+            <span class="text-base">🎟️</span>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-caliza-800/70">Acceso y visita</p>
+              <p class="text-xs font-semibold text-caliza-900 mt-0.5">${item.acceso}</p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h3 class="font-serif text-base font-bold text-caliza-900">Historia y contexto</h3>
+            <p class="text-sm text-caliza-800 leading-relaxed">${item.historia}</p>
+          </div>
+
+          <div class="bg-terracota-50 border-l-4 border-terracota-600 rounded-r-2xl p-4 space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-terracota-700">💡 ¿Sabías que...?</p>
+            <p class="text-sm text-caliza-900 leading-relaxed">${item.curiosidad}</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 4. PESTAÑA 2: ACTIVIDADES (CALENDARIO OFICIAL + FUENCALIENTE + RUTAS + RAPAMONTERAS)
+    // =========================================================================
+
+    const MESES_ES = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      } else if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      }
+      renderCurrentTab();
+    }
+
+    function selectCalDate(dateStr) {
+      selectedDateStr = dateStr;
+      renderCurrentTab();
+    }
+
+    function renderCalendarioHtml() {
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const offset = (firstDay === 0) ? 6 : firstDay - 1;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-`;
+      const monthEvents = eventosList.filter(ev => ev.fecha.startsWith(monthPrefix));
+      const eventsByDay = {};
+      monthEvents.forEach(ev => {
+        if (!eventsByDay[ev.fecha]) eventsByDay[ev.fecha] = [];
+        eventsByDay[ev.fecha].push(ev);
+      });
+
+      const selectedEvents = eventosList.filter(ev => ev.fecha === selectedDateStr);
+
+      let cellsHtml = '';
+      for (let i = 0; i < offset; i++) {
+        cellsHtml += `<div class="h-10"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${monthPrefix}${String(d).padStart(2, '0')}`;
+        const hasEvent = Boolean(eventsByDay[dateStr]);
+        const isSelected = selectedDateStr === dateStr;
+
+        let cellClass = 'h-10 rounded-xl flex flex-col items-center justify-center text-xs font-bold transition relative ';
+        if (hasEvent && isSelected) {
+          cellClass += 'bg-terracota-600 text-white ring-2 ring-caliza-900 shadow-sm';
+        } else if (hasEvent) {
+          cellClass += 'bg-gradient-to-br from-terracota-500 to-amber-500 text-white shadow-2xs';
+        } else if (isSelected) {
+          cellClass += 'bg-olivo-700 text-white';
+        } else {
+          cellClass += 'bg-caliza-50 text-caliza-800 hover:bg-caliza-100';
+        }
+
+        cellsHtml += `
+          <button type="button" onclick="selectCalDate('${dateStr}')" class="${cellClass}">
+            <span>${d}</span>
+            ${hasEvent ? `<span class="w-1.5 h-1.5 rounded-full bg-white/95 mt-0.5"></span>` : ''}
+          </button>
+        `;
+      }
+
+      return `
+        <section class="bg-white rounded-3xl border border-caliza-200 p-4 shadow-xs space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-terracota-600">Agenda Cultural y Deportiva</p>
+              <h2 class="font-serif text-lg font-bold text-caliza-900 leading-tight">Calendario de Actividades</h2>
+            </div>
+            <span class="text-[11px] font-semibold bg-olivo-50 text-olivo-800 px-2.5 py-1 rounded-xl border border-olivo-200">
+              ${agendaSynced ? '● En vivo' : 'Agenda oficial'}
+            </span>
+          </div>
+
+          <!-- Navegador de mes -->
+          <div class="flex items-center justify-between bg-caliza-100 rounded-2xl px-3 py-2">
+            <button type="button" onclick="changeCalMonth(-1)" class="w-8 h-8 rounded-xl bg-white border border-caliza-200 flex items-center justify-center text-caliza-900 font-bold hover:bg-caliza-50">‹</button>
+            <div class="text-center">
+              <p class="font-serif text-base font-bold text-caliza-900">${MESES_ES[calMonth]} ${calYear}</p>
+              <p class="text-[10px] font-semibold text-terracota-700">${monthEvents.length} ${monthEvents.length === 1 ? 'actividad destacada' : 'actividades destacadas'} este mes</p>
+            </div>
+            <button type="button" onclick="changeCalMonth(1)" class="w-8 h-8 rounded-xl bg-white border border-caliza-200 flex items-center justify-center text-caliza-900 font-bold hover:bg-caliza-50">›</button>
+          </div>
+
+          <!-- Cabecera días de la semana -->
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-caliza-800/60">
+            <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+
+          <!-- Cuadrícula del mes -->
+          <div class="grid grid-cols-7 gap-1.5">
+            ${cellsHtml}
+          </div>
+
+          <div class="flex items-center gap-2 text-[11px] text-caliza-800/75 pt-0.5">
+            <span class="w-3 h-3 rounded-sm bg-gradient-to-br from-terracota-500 to-amber-500 inline-block"></span>
+            <span>Días resaltados en color: pulsa para ver el evento</span>
+          </div>
+
+          <!-- Detalle del día seleccionado -->
+          <div class="bg-caliza-50 rounded-2xl p-3 border border-caliza-200 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-caliza-800/70">Agenda para el ${selectedDateStr}</p>
+            ${selectedEvents.length === 0
+              ? `<p class="text-xs text-caliza-800/70">No hay eventos especiales programados en esta fecha. Consulta las rutas libres o el manantial de Fuencaliente.</p>`
+              : selectedEvents.map(ev => `
+                <div class="bg-white rounded-xl p-3 border border-terracota-200/80 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-terracota-100 text-terracota-700 px-2 py-0.5 rounded-full">${ev.categoria}</span>
+                  </div>
+                  <p class="font-serif text-sm font-bold text-caliza-900">${ev.titulo}</p>
+                  <p class="text-[11px] font-semibold text-olivo-700">🕒 ${ev.hora} · 📍 ${ev.lugar}</p>
+                  <p class="text-xs text-caliza-800/85 leading-relaxed">${ev.descripcion}</p>
+                </div>
+              `).join('')
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderActividades(container) {
+      container.innerHTML = `
+        <div class="animate-view space-y-5">
+
+          <!-- 1. CALENDARIO MENSUAL INTERACTIVO -->
+          ${renderCalendarioHtml()}
+
+          <!-- 2. MANANTIAL Y PISCINA DE FUENCALIENTE -->
+          <section class="bg-white rounded-3xl border border-caliza-200 shadow-xs overflow-hidden">
+            <div class="relative h-44 w-full bg-gradient-to-br from-teal-900 via-emerald-900 to-olivo-800">
+              <img src="fotos/fuencaliente.jpg" alt="Manantial y Piscina de Fuencaliente en Orce" loading="lazy" onerror="handleImageFallback(this, 'fotos/fuencaliente.jpg')" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-teal-950/75 text-teal-100 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/15">
+                  💧 Baño Natural y Descanso
+                </span>
+                <span class="text-xs font-bold bg-white/90 text-teal-950 px-2.5 py-0.5 rounded-full">20–22 °C todo el año</span>
+              </div>
+              <h2 class="absolute bottom-3 left-4 right-4 font-serif text-xl font-bold text-white leading-snug">
+                Manantial y Piscina de Fuencaliente
+              </h2>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <p class="text-xs text-caliza-800 leading-relaxed">
+                A pocos minutos del casco urbano brota este emblemático manantial de aguas termales minero-medicinales (20–22 °C constantes todo el año), con fondo natural de grava y piedra y renovación continua sin cloro. Entrada libre todo el año y servicio de chiringuito en temporada estival.
+              </p>
+
+              <!-- Aviso de seguridad -->
+              <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5">⚠️</span>
+                <p class="text-xs text-amber-950 leading-relaxed">
+                  <strong>Precaución en las escaleras de acceso al agua</strong>, especialmente <strong>fuera de temporada</strong>, ya que la humedad favorece la acumulación de <strong>moho</strong> y los peldaños resultan resbaladizos.
+                </p>
+              </div>
+
+              <a href="https://www.google.com/maps/search/?api=1&query=Manantial+de+Fuencaliente+Orce+Granada" target="_blank" rel="noopener noreferrer" class="w-full bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-xs">
+                <span>📍 Cómo llegar en Google Maps</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- 3. RUTAS DE SENDERISMO (3 RUTAS) -->
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="font-serif text-lg font-bold text-caliza-900">Rutas de Senderismo</h3>
+              <span class="text-[11px] font-semibold text-olivo-700 bg-olivo-100 px-2.5 py-0.5 rounded-full">Wikiloc + PDF</span>
+            </div>
+
+            ${RUTAS_DATA.map(ruta => `
+              <article class="bg-white rounded-3xl border border-caliza-200 p-4 shadow-xs space-y-3.5">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-olivo-100 text-olivo-800 px-2 py-0.5 rounded-md">${ruta.modalidad}</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-caliza-100 text-caliza-800 px-2 py-0.5 rounded-md">${ruta.tipo}</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">${ruta.dificultad}</span>
+                  </div>
+                  <h4 class="font-serif text-lg font-bold text-caliza-900 leading-snug">${ruta.titulo}</h4>
+                </div>
+
+                <!-- Tabla técnica -->
+                <div class="grid grid-cols-3 gap-2 bg-caliza-50 rounded-2xl p-2.5 border border-caliza-200/80 text-center">
+                  <div>
+                    <p class="text-[10px] text-caliza-800/65 uppercase font-semibold">Distancia</p>
+                    <p class="text-xs font-bold text-caliza-900">${ruta.distancia}</p>
+                  </div>
+                  <div class="border-x border-caliza-200">
+                    <p class="text-[10px] text-caliza-800/65 uppercase font-semibold">Desnivel</p>
+                    <p class="text-xs font-bold text-caliza-900">${ruta.desnivel}</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-caliza-800/65 uppercase font-semibold">Altitud máx/mín</p>
+                    <p class="text-xs font-bold text-caliza-900">${ruta.altitud}</p>
+                  </div>
+                </div>
+
+                <!-- Alerta específica de ruta -->
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-start gap-2">
+                  <span class="text-sm leading-none mt-0.5">⚠️</span>
+                  <p class="text-xs text-amber-950 leading-relaxed font-medium">${ruta.alerta}</p>
+                </div>
+
+                <p class="text-xs text-caliza-800/85 leading-relaxed">${ruta.descripcion}</p>
+
+                <!-- Botones Wikiloc y PDF -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <a href="${ruta.wikilocUrl}" target="_blank" rel="noopener noreferrer" class="bg-olivo-700 hover:bg-olivo-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-xs">
+                    <span>🧭 Abrir en Wikiloc</span>
+                  </a>
+                  <button type="button" onclick="printRutaPdf('${ruta.id}')" class="bg-caliza-100 hover:bg-caliza-200 text-caliza-900 border border-caliza-300 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                    <span>📄 Ficha PDF</span>
+                  </button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+
+          <!-- 4. TRAIL Y CICLISMO: MIRADOR CRUZ DE RAPAMONTERAS -->
+          <section class="bg-white rounded-3xl border border-caliza-200 shadow-xs overflow-hidden">
+            <div class="relative h-44 w-full bg-gradient-to-br from-stone-800 via-amber-900 to-olivo-900">
+              <img src="fotos/cruz-rapamonteras.jpg" alt="Mirador de la Cruz de Rapamonteras en Orce" loading="lazy" onerror="handleImageFallback(this, 'fotos/cruz-rapamonteras.jpg')" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+              <div class="absolute top-3 left-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-terracota-600/90 text-white px-2.5 py-1 rounded-full">
+                  🚵‍♂️ Trail Running y Ciclismo de Montaña
+                </span>
+              </div>
+              <h3 class="absolute bottom-3 left-4 right-4 font-serif text-lg font-bold text-white leading-snug">
+                Ascenso al Mirador de la Cruz de Rapamonteras
+              </h3>
+            </div>
+
+            <div class="p-4 space-y-2.5">
+              <p class="text-xs text-caliza-800 leading-relaxed">
+                Enclave panorámico natural de referencia para deportistas y amantes de la bicicleta de montaña o el trail running. Su ascenso por pistas forestales ofrece algunas de las vistas más amplias y espectaculares sobre todo el casco histórico de Orce, la vega y los relieves del Geoparque de Granada.
+              </p>
+              <div class="bg-olivo-50 border border-olivo-200 rounded-2xl p-3 text-xs text-olivo-900">
+                <strong>Recomendación deportiva:</strong> Ideal para realizar a primera hora de la mañana o al atardecer, llevando hidratación suficiente y respetando las pistas forestales.
+              </div>
+            </div>
+          </section>
+
+        </div>
+      `;
+    }
+
+    function printRutaPdf(rutaId) {
+      const ruta = RUTAS_DATA.find(r => r.id === rutaId);
+      if (!ruta) return;
+
+      const sheet = document.getElementById('print-sheet');
+      sheet.classList.remove('hidden');
+      sheet.innerHTML = `
+        <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; color: #1f2937;">
+          <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #964730; font-weight: bold; margin-bottom: 4px;">
+            Descubre Orce · Geoparque de Granada · Ficha de Ruta
+          </p>
+          <h1 style="font-size: 22px; margin: 0 0 12px 0; color: #111827;">${ruta.titulo}</h1>
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
+            <tr style="background: #f3f4f6;">
+              <th style="border: 1px solid #d1d5db; padding: 8px;">Distancia</th>
+              <th style="border: 1px solid #d1d5db; padding: 8px;">Tipo</th>
+              <th style="border: 1px solid #d1d5db; padding: 8px;">Desnivel</th>
+              <th style="border: 1px solid #d1d5db; padding: 8px;">Altitud máx/mín</th>
+              <th style="border: 1px solid #d1d5db; padding: 8px;">Dificultad</th>
+              <th style="border: 1px solid #d1d5db; padding: 8px;">Tiempo est.</th>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center; font-weight: bold;">${ruta.distancia}</td>
+              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.tipo}</td>
+              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.desnivel}</td>
+              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.altitud}</td>
+              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.dificultad}</td>
+              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.tiempo}</td>
+            </tr>
+          </table>
+          <div style="background: #fffbeb; border: 1px solid #f59e0b; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 13px;">
+            <strong>Aviso importante:</strong> ${ruta.alerta}
+          </div>
+          <h2 style="font-size: 15px; margin-bottom: 6px;">Descripción del recorrido</h2>
+          <p style="font-size: 13px; line-height: 1.5; margin-bottom: 14px;">${ruta.descripcion}</p>
+          <h2 style="font-size: 15px; margin-bottom: 6px;">Consejos prácticos</h2>
+          <p style="font-size: 13px; line-height: 1.5; margin-bottom: 14px;">${ruta.consejos}</p>
+          <p style="font-size: 11px; color: #4b5563; border-top: 1px solid #e5e7eb; padding-top: 8px;">
+            Enlace oficial del track GPS: ${ruta.wikilocUrl}
+          </p>
+        </div>
+      `;
+
+      window.print();
+      setTimeout(() => {
+        sheet.classList.add('hidden');
+      }, 400);
+    }
+
+    // =========================================================================
+    // 5. PESTAÑA 3: FIESTAS Y TRADICIÓN (8 CELEBRACIONES)
+    // =========================================================================
+
+    function renderFiestas(container) {
+      container.innerHTML = `
+        <div class="animate-view space-y-4">
+          <div class="bg-olivo-50 border border-olivo-100 rounded-2xl p-3.5">
+            <p class="text-xs text-olivo-800 leading-relaxed">
+              Conoce el calendario festivo de Orce durante todo el año: desde las históricas <strong>Fiestas de San Antón y San Sebastián</strong> (documentadas desde 1639) hasta el <strong>Mercado Medieval</strong>, las rondallas navideñas de las <strong>Ánimas Benditas</strong> y las romerías en el campo.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            ${FIESTAS_DATA.map(fiesta => `
+              <article onclick="openFiestaModal('${fiesta.id}')" class="group bg-white rounded-3xl border border-caliza-200 shadow-xs hover:shadow-md transition overflow-hidden cursor-pointer">
+                <div class="relative h-40 w-full overflow-hidden bg-gradient-to-br ${fiesta.colorGradiente}">
+                  <img src="${fiesta.foto}" alt="${fiesta.titulo}" loading="lazy" onerror="handleImageFallback(this, '${fiesta.foto}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none"></div>
+                  <span class="absolute top-3 left-3 text-[11px] font-bold bg-black/45 text-white backdrop-blur-xs px-3 py-1 rounded-full border border-white/15">
+                    📅 ${fiesta.fechaBadge}
+                  </span>
+                  <p class="absolute bottom-2.5 left-3.5 right-3.5 text-[11px] text-white/95 line-clamp-1">
+                    📍 ${fiesta.escenario}
+                  </p>
+                </div>
+
+                <div class="p-4">
+                  <h2 class="font-serif text-lg font-bold text-caliza-900 leading-snug mb-1.5 group-hover:text-terracota-700 transition">
+                    ${fiesta.titulo}
+                  </h2>
+                  <p class="text-xs text-caliza-800/80 leading-relaxed mb-3">${fiesta.resumen}</p>
+                  <div class="flex justify-end pt-2 border-t border-caliza-100">
+                    <span class="text-xs font-bold text-terracota-600 inline-flex items-center gap-1">
+                      Ver detalles y tradición
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openFiestaModal(id) {
+      const fiesta = FIESTAS_DATA.find(f => f.id === id);
+      if (!fiesta) return;
+
+      document.getElementById('modal-badge').textContent = fiesta.fechaBadge;
+      const body = document.getElementById('modal-body');
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <h2 class="font-serif text-2xl font-bold text-caliza-900 leading-tight">${fiesta.titulo}</h2>
+
+          <div class="relative w-full h-48 rounded-2xl overflow-hidden border border-caliza-200 bg-gradient-to-br ${fiesta.colorGradiente}">
+            <img src="${fiesta.foto}" alt="${fiesta.titulo}" onerror="handleImageFallback(this, '${fiesta.foto}')" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="space-y-1.5">
+            <h3 class="font-serif text-base font-bold text-caliza-900">Origen y significado</h3>
+            <p class="text-sm text-caliza-800 leading-relaxed">${fiesta.historia}</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-caliza-200 space-y-2.5">
+            <h3 class="font-serif text-base font-bold text-caliza-900">Elementos y momentos clave</h3>
+            <ul class="space-y-2">
+              ${fiesta.claves.map(c => `
+                <li class="text-xs text-caliza-800 leading-relaxed flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracota-600 mt-1.5 shrink-0"></span>
+                  <span>${c}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-terracota-50 border-l-4 border-terracota-600 rounded-r-2xl p-4 space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-terracota-700">💡 ¿Sabías que...?</p>
+            <p class="text-sm text-caliza-900 leading-relaxed">${fiesta.curiosidad}</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. PESTAÑA 4: GUÍA PRÁCTICA (4 BLOQUES LIMPIOS PARA EL VISITANTE)
+    // =========================================================================
+
+    function renderGuia(container) {
+      container.innerHTML = `
+        <div class="animate-view space-y-4">
+
+          <!-- BLOQUE 1: OFICINA DE TURISMO Y VISITAS -->
+          <section class="bg-white rounded-3xl border border-caliza-200 p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-terracota-100 text-terracota-700 flex items-center justify-center text-base">🏛️</span>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-terracota-600">Punto de acogida</p>
+                <h2 class="font-serif text-lg font-bold text-caliza-900 leading-tight">Oficina de Turismo</h2>
+              </div>
+            </div>
+            <p class="text-xs text-caliza-800 leading-relaxed">
+              Ubicada en el <strong>Palacio de los Segura</strong> (centro histórico de Orce). Acude aquí para cualquier consulta general sobre el municipio: horarios de monumentos y museos, programación de eventos, recomendaciones de visita y concertación de <strong>visitas guiadas</strong> (como el Yacimiento de Fuente Nueva o el Cerro de la Virgen).
+            </p>
+            <div class="pt-1">
+              <a href="https://www.orce.es" target="_blank" rel="noopener noreferrer" class="w-full bg-olivo-700 hover:bg-olivo-800 text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+                <span>🌐 Web oficial del Ayuntamiento (orce.es)</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- BLOQUE 2: SABORES, PRODUCTOS LOCALES Y CASAS CUEVA -->
+          <section class="bg-white rounded-3xl border border-caliza-200 p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base">🍖</span>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Gastronomía y descanso</p>
+                <h2 class="font-serif text-lg font-bold text-caliza-900 leading-tight">Sabores y Alojamiento</h2>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs text-caliza-800 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracota-600 mt-1.5 shrink-0"></span>
+                <span><strong>Productos locales destacados:</strong> el <strong>cordero segureño</strong> (con Indicación Geográfica Protegida) y los <strong>embutidos caseros</strong> tradicionales de la comarca.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracota-600 mt-1.5 shrink-0"></span>
+                <span><strong>Cocina del Altiplano:</strong> disfruta en los bares y restaurantes del pueblo de platos tradicionales como las migas, los andrajos, los gurullos con conejo o liebre y el remojón.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracota-600 mt-1.5 shrink-0"></span>
+                <span><strong>Dormir en casas cueva:</strong> además de alojamientos rurales en el casco urbano, Orce ofrece la experiencia única de pernoctar en <strong>casas cueva</strong> excavadas en el terreno, con temperatura natural agradable todo el año.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- BLOQUE 3: CONSEJOS PRÁCTICOS -->
+          <section class="bg-white rounded-3xl border border-caliza-200 p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-olivo-100 text-olivo-800 flex items-center justify-center text-base">🧭</span>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-olivo-700">Prepara tu visita</p>
+                <h2 class="font-serif text-lg font-bold text-caliza-900 leading-tight">Consejos Prácticos</h2>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs text-caliza-800 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-olivo-600 mt-1.5 shrink-0"></span>
+                <span><strong>Clima continental del Altiplano:</strong> a casi 900 m de altitud, los veranos son calurosos (ideal hacer rutas a primera hora y bañarse en Fuencaliente) y los inviernos fríos, con noches frescas incluso en primavera y otoño.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-olivo-600 mt-1.5 shrink-0"></span>
+                <span><strong>Cómo moverse:</strong> el casco histórico (Alcazaba, Palacio de los Segura, Iglesia de Santa María y Fuente de los Cuatro Caños) se recorre cómodamente a pie. Para los yacimientos de Fuente Nueva y Venta Micena es necesario vehículo.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- BLOQUE 4: TELÉFONOS Y SERVICIOS BÁSICOS -->
+          <section class="bg-caliza-900 text-caliza-50 rounded-3xl p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Asistencia y servicios</p>
+                <h2 class="font-serif text-lg font-bold leading-tight">Teléfonos y Servicios</h2>
+              </div>
+              <a href="tel:112" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs transition">
+                📞 Llamar 112
+              </a>
+            </div>
+            <p class="text-xs text-caliza-200 leading-relaxed">
+              <strong>Emergencias generales (Sanidad, Guardia Civil, Bomberos): 112.</strong> En el casco urbano de Orce dispones de Centro de Salud, farmacia, cajeros automáticos, tiendas de alimentación, bares/restaurantes y Punto Vuela.
+            </p>
+          </section>
+
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. MODALES E INICIALIZACIÓN
+    // =========================================================================
+
+    function openInfoModal() {
+      document.getElementById('modal-badge').textContent = 'Guía Turística Digital';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-3">
+          <h2 class="font-serif text-xl font-bold text-caliza-900">Descubre Orce · Geoparque de Granada</h2>
+          <p class="text-xs text-caliza-800 leading-relaxed">
+            Guía turística digital ligera accesible mediante código QR, diseñada para descubrir el patrimonio monumental, los yacimientos de los primeros pobladores de Europa, el manantial termal de Fuencaliente, las rutas senderistas y las tradiciones vivas de Orce.
+          </p>
+          <div class="bg-caliza-100 rounded-2xl p-3 border border-caliza-200 text-xs text-caliza-800 space-y-1">
+            <p><strong>💡 Consejo de navegación:</strong></p>
+            <p>Usa la barra inferior para moverte entre <em>Monumentos</em>, <em>Actividades</em> (con agenda oficial, Fuencaliente y rutas Wikiloc/PDF), <em>Fiestas</em> y <em>Guía Práctica</em>.</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('monumentos');
+      loadEventsFromGoogleSheets();
+    });
+  </script>
+</body>
+</html>
