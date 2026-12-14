@@ -6,6 +6,8 @@
   <title>Descubre Orce · Geoparque de Granada</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- jsPDF para generar fichas PDF detalladas con mapa cartográfico de cada ruta -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <!-- Tipografías editoriales y limpias: Fraunces (títulos) + Plus Jakarta Sans (lectura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -221,6 +223,7 @@
         titulo: 'Alcazaba de las Siete Torres',
         epoca: 'Fortaleza nazarí · Siglos XIII–XIV',
         acceso: 'Consultar horarios en la Oficina de Turismo',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Alcazaba+de+las+Siete+Torres+Orce+Granada',
         foto: 'fotos/alcazaba.jpg',
         subtituloFoto: 'Torre del Homenaje y recinto fortificado medieval sobre el casco histórico.',
         historia: 'Esta imponente fortaleza constituye el principal emblema defensivo medieval de Orce. Su recinto amurallado coronado por la monumental Torre del Homenaje —de planta cuadrada y fábrica de tapial y sillería— dominaba visualmente toda la vega y los caminos estratégicos del norte del Reino de Granada.',
@@ -233,6 +236,7 @@
         titulo: 'Palacio de los Segura',
         epoca: 'Casa señorial · Siglos XVI–XVII',
         acceso: 'Sede cultural y Oficina de Turismo (consultar horarios)',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Palacio+de+los+Segura+Orce+Granada',
         foto: 'fotos/palacio-segura.jpg',
         subtituloFoto: 'Patio porticado tradicional y arquitectura nobiliaria en la Plaza Nueva.',
         historia: 'Construido tras la incorporación de Orce a la Corona de Castilla, este elegante edificio nobiliario refleja el esplendor de las familias hidalgas asentadas en la villa. Su fachada sobria da paso a un armonioso patio interior con columnas y galerías de madera.',
@@ -245,6 +249,7 @@
         titulo: 'Iglesia de Santa María',
         epoca: 'Templo mudéjar-renacentista · Siglo XVI',
         acceso: 'Horario de culto y visitas concertadas',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Iglesia+de+Santa+Maria+Orce+Granada',
         foto: 'fotos/iglesia-santa-maria.jpg',
         subtituloFoto: 'Templo parroquial erigido sobre la antigua mezquita mayor.',
         historia: 'Edificada sobre el solar de la antigua mezquita mayor tras la conquista cristiana, la Iglesia Parroquial de Santa María combina la sobriedad exterior renacentista con la tradición constructiva mudéjar tan característica del Altiplano granadino.',
@@ -257,6 +262,7 @@
         titulo: 'Atalayas de la Umbría y del Salar',
         epoca: 'Torres vigía nazaríes · Siglos XIII–XIV',
         acceso: 'Exterior libre (entorno natural)',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Torre+del+Salar+Orce+Granada',
         foto: 'fotos/atalayas.jpg',
         subtituloFoto: 'Torres cilíndricas de vigilancia óptica en las alturas del Altiplano.',
         historia: 'Construidas en mampostería con planta circular y cuerpo macizo en su base, estas dos torres ópticas vigilaban los flancos estratégicos del territorio orcense: la Torre de la Umbría controlando las alturas meridionales y la Torre del Salar vigilando los pasos llanos y antiguas salinas.',
@@ -269,6 +275,7 @@
         titulo: 'Fuente de los Cuatro Caños',
         epoca: 'Patrimonio hidráulico urbano · Centro histórico',
         acceso: 'Acceso libre en pleno centro urbano (junto a Plaza Nueva)',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Plaza+Nueva+Orce+Granada',
         foto: 'fotos/cuatro-canos.jpg',
         subtituloFoto: 'Emblemática fuente pública de piedra en el corazón del casco histórico.',
         historia: 'Situada en pleno centro de Orce junto a la Plaza Nueva y el entorno monumental, la Fuente de los Cuatro Caños ha sido durante generaciones uno de los puntos neurálgicos de abastecimiento de agua potable para las viviendas y caballerías del municipio.',
@@ -281,6 +288,7 @@
         titulo: 'Centro de Interpretación Primeros Pobladores «José Gibert»',
         epoca: 'Paleolítico Inferior · Más de 1,4 millones de años',
         acceso: 'Consultar horarios en la Oficina de Turismo',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Museo+Primeros+Pobladores+Jose+Gibert+Orce+Granada',
         foto: 'fotos/centro-gibert.jpg',
         subtituloFoto: 'Espacio museístico dedicado a la primera presencia humana en Europa.',
         historia: 'Este espacio museístico permite comprender por qué Orce es considerado el «Olduvai de Europa», en referencia a la famosa garganta africana cuna de la humanidad. Hace más de un millón de años, esta cuenca estaba ocupada por un gran lago rodeado de sabana donde convivieron mamuts, hipopótamos, tigres dientes de sable y los primeros homínidos que llegaron a Europa.',
@@ -293,6 +301,7 @@
         titulo: 'Yacimientos de Fuente Nueva y Venta Micena',
         epoca: 'Pleistoceno Inferior · 1,4 a 1,6 millones de años',
         acceso: 'Fuente Nueva visitable casi todo el año (consulta previa en Oficina de Turismo); Venta Micena en visitas guiadas',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Yacimiento+Fuente+Nueva+Orce+Granada',
         foto: 'fotos/fuente-nueva-venta-micena.jpg',
         subtituloFoto: 'Enclaves paleontológicos y arqueológicos de referencia mundial en el Geoparque.',
         historia: 'A pocos kilómetros del casco urbano se sitúa uno de los conjuntos paleontológicos y arqueológicos más importantes de Eurasia. En enclaves como Fuente Nueva y Barranco León se han hallado miles de herramientas líticas talladas y restos humanos —como el célebre diente de leche del «Niño de Orce»— que demuestran la presencia humana más antigua conocida en Europa occidental.',
@@ -305,6 +314,7 @@
         titulo: 'Cerro de la Virgen',
         epoca: 'Edad del Cobre / Calcolítico (~2500–1800 a. C.) y Ermita',
         acceso: 'Exterior libre; visitas guiadas al yacimiento según programación',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cerro+de+la+Virgen+Orce+Granada',
         foto: 'fotos/cerro-virgen.jpg',
         subtituloFoto: 'Poblado fortificado prehistórico sobre la vega y Ermita de la Virgen de la Cabeza.',
         historia: 'Sobre este promontorio estratégico que domina la vega del río Orce se asentó hace más de cuatro mil años una próspera comunidad de la Edad del Cobre (culturas de Los Millares y El Argar). Sus habitantes levantaron murallas de piedra, viviendas circulares y un complejo sistema de acequias para aprovechar el agua.',
@@ -451,10 +461,31 @@
         dificultad: 'Fácil',
         tipo: 'Circular',
         tiempo: '3 h – 3 h 30 min',
+        coordenadasInicio: '37.7219° N, 2.4795° O (Orce · Plaza Nueva)',
+        coordenadasDestino: '37.7524° N, 2.4518° O (Torre del Salar)',
         wikilocUrl: 'https://es.wikiloc.com/rutas-senderismo/torre-atalaya-el-salar-orce-granada-183987953',
         alerta: 'Estar muy pendiente de las indicaciones y del track GPS, ya que existen tramos donde no hay camino definido.',
         descripcion: 'Recorrido circular que parte de Orce por caminos rurales tradicionales del Altiplano hasta alcanzar la Torre del Salar, una atalaya cilíndrica nazarí (siglos XIII–XIV) que vigilaba los pasos llanos y antiguas salinas en conexión visual con la Alcazaba.',
-        consejos: 'Llevar al menos 1,5 L de agua por persona (no hay fuentes en el trayecto), protección solar y salir temprano en verano.'
+        itinerario: [
+          'Km 0,0 · Salida desde el casco urbano de Orce (895 m) en dirección noreste por caminos agrícolas de la vega.',
+          'Km 3,8 · Tramo de estepa cerealista y antiguas salinas; prestar atención al track GPS donde se difumina la vereda.',
+          'Km 6,4 · Llegada a la Torre Atalaya del Salar (973 m), punto panorámico sobre el Altiplano y conexión visual con la Alcazaba.',
+          'Km 9,5 · Descenso suave por pista rural en arco sur-oeste de regreso hacia el núcleo urbano de Orce (Km 12,43).'
+        ],
+        consejos: 'Llevar al menos 1,5 L de agua por persona (no hay fuentes en el trayecto), calzado de trekking con buena suela, protección solar y salir temprano en verano.',
+        mapa: {
+          escala: '2 km',
+          circular: true,
+          puntos: [
+            { x: 0.16, y: 0.78, label: '1. Salida Orce (895m)', hito: true },
+            { x: 0.34, y: 0.62, label: '2. Vega Noreste', hito: false },
+            { x: 0.56, y: 0.48, label: '3. Llano del Salar (sin senda)', hito: true },
+            { x: 0.82, y: 0.24, label: '4. Torre del Salar (973m)', hito: true },
+            { x: 0.74, y: 0.54, label: '5. Pista de retorno', hito: false },
+            { x: 0.45, y: 0.76, label: '6. Camino de la Vega', hito: false }
+          ],
+          perfil: [895, 905, 922, 945, 973, 950, 920, 902, 895]
+        }
       },
       {
         id: 'ruta-virgen',
@@ -466,10 +497,29 @@
         dificultad: 'Fácil',
         tipo: 'Solo ida (8,3 km ida y vuelta)',
         tiempo: '1 h – 1 h 15 min (solo ida)',
+        coordenadasInicio: '37.7219° N, 2.4795° O (Orce · Casco Urbano)',
+        coordenadasDestino: '37.7278° N, 2.5186° O (Cerro de la Virgen)',
         wikilocUrl: 'https://es.wikiloc.com/rutas-senderismo/ruta-11-desde-orce-hasta-centro-de-interpretacion-cerro-de-la-virgen-de-la-cabeza-orce-47196591',
         alerta: 'Recorrido lineal de solo ida (4,15 km). Si regresas a pie por el mismo trazado completarás unos 8,3 km en total. Consultar visitas guiadas al yacimiento en la Oficina de Turismo.',
         descripcion: 'Paseo cómodo y accesible ideal para familias que conecta el casco urbano de Orce con la vega y culmina en el Cerro de la Virgen, donde conviven el yacimiento calcolítico de hace más de 4.000 años y la Ermita de la Virgen de la Cabeza.',
-        consejos: 'Apta durante todo el año con calzado cómodo de paseo, gorra y agua.'
+        itinerario: [
+          'Km 0,0 · Inicio en Orce (940 m) tomando el camino tradicional hacia la vega en sentido oeste.',
+          'Km 1,8 · Tramo llano entre huertas tradicionales, acequias históricas y vistas a las cárcavas del Geoparque.',
+          'Km 3,4 · Inicio de la suave rampa de acceso al promontorio arqueológico sobre el río Orce.',
+          'Km 4,15 · Cerro de la Virgen y Ermita de la Virgen de la Cabeza (889 m). Regreso por el mismo camino (8,3 km total).'
+        ],
+        consejos: 'Apta durante todo el año para familias con calzado cómodo de paseo, gorra y agua. Consultar horarios de visita al yacimiento en el Palacio de los Segura.',
+        mapa: {
+          escala: '1 km',
+          circular: false,
+          puntos: [
+            { x: 0.84, y: 0.68, label: '1. Salida Orce (940m)', hito: true },
+            { x: 0.62, y: 0.56, label: '2. Camino de la Vega', hito: false },
+            { x: 0.38, y: 0.44, label: '3. Mirador Cárcavas', hito: true },
+            { x: 0.16, y: 0.28, label: '4. Cerro de la Virgen (889m)', hito: true }
+          ],
+          perfil: [940, 928, 912, 902, 895, 889]
+        }
       },
       {
         id: 'ruta-mimbrera',
@@ -481,10 +531,30 @@
         dificultad: 'Fácil',
         tipo: 'Circular',
         tiempo: '1 h 45 min – 2 h',
+        coordenadasInicio: '37.7185° N, 2.4768° O (Parque de La Mimbrera)',
+        coordenadasDestino: '37.7042° N, 2.4631° O (Cortijo Cueva Don Bruno)',
         wikilocUrl: 'https://es.wikiloc.com/rutas-senderismo/mimbrera-fuencaliente-cueva-d-bruno-cementerio-y-mimbrera-142211521',
         alerta: 'Precaución al cruzar la carretera en un tramo del recorrido; extrema el cuidado y asegúrate de tener buena visibilidad (especialmente con niños).',
         descripcion: 'Itinerario circular que arranca junto al entorno fluvial de La Mimbrera, avanza por caminos de vega hacia el paraje del Cortijo Cueva Don Bruno mostrando la arquitectura tradicional del Altiplano y regresa por la zona del cementerio.',
-        consejos: 'Respetar la señalización en el cruce de carretera, llevar agua y evitar las horas centrales de calor en verano.'
+        itinerario: [
+          'Km 0,0 · Salida desde el entorno del río y Parque de La Mimbrera (872 m) hacia el sur.',
+          'Km 2,1 · Paso por el entorno de Fuencaliente y enlace con caminos rurales de cultivos tradicionales.',
+          'Km 4,0 · Paraje del Cortijo Cueva Don Bruno (930 m), ejemplo de arquitectura troglodítica y rural.',
+          'Km 5,8 · Cruce de carretera (extremar precaución) y retorno por el entorno del cementerio hasta La Mimbrera (Km 7,53).'
+        ],
+        consejos: 'Respetar la señalización en el cruce de carretera, llevar agua y evitar las horas centrales de calor en verano.',
+        mapa: {
+          escala: '1,5 km',
+          circular: true,
+          puntos: [
+            { x: 0.22, y: 0.26, label: '1. La Mimbrera (872m)', hito: true },
+            { x: 0.45, y: 0.34, label: '2. Entorno Fuencaliente', hito: true },
+            { x: 0.78, y: 0.56, label: '3. Cortijo Cueva D. Bruno (930m)', hito: true },
+            { x: 0.62, y: 0.78, label: '4. Cruce carretera (Precaución)', hito: true },
+            { x: 0.32, y: 0.66, label: '5. Zona Cementerio', hito: false }
+          ],
+          perfil: [872, 884, 905, 930, 918, 896, 880, 872]
+        }
       }
     ];
 
@@ -802,11 +872,15 @@
 
           <div class="bg-white rounded-2xl p-3.5 border border-caliza-200 flex items-start gap-2.5">
             <span class="text-base">🎟️</span>
-            <div>
+            <div class="flex-1">
               <p class="text-[11px] font-bold uppercase tracking-wider text-caliza-800/70">Acceso y visita</p>
               <p class="text-xs font-semibold text-caliza-900 mt-0.5">${item.acceso}</p>
             </div>
           </div>
+
+          <a href="${item.mapsUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-olivo-700 hover:bg-olivo-800 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-xs">
+            <span>📍 Ver ubicación en Google Maps</span>
+          </a>
 
           <div class="space-y-1.5">
             <h3 class="font-serif text-base font-bold text-caliza-900">Historia y contexto</h3>
@@ -992,7 +1066,35 @@
             </div>
           </section>
 
-          <!-- 3. RUTAS DE SENDERISMO (3 RUTAS) -->
+          <!-- 3. PASEO MIRADOR CRUZ DE RAPAMONTERAS -->
+          <section class="bg-white rounded-3xl border border-caliza-200 shadow-xs overflow-hidden">
+            <div class="relative h-44 w-full bg-gradient-to-br from-stone-800 via-amber-900 to-olivo-900">
+              <img src="fotos/cruz-rapamonteras.jpg" alt="Mirador de la Cruz de Rapamonteras en Orce" loading="lazy" onerror="handleImageFallback(this, 'fotos/cruz-rapamonteras.jpg')" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+              <div class="absolute top-3 left-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-terracota-600/90 text-white px-2.5 py-1 rounded-full">
+                  🚶‍♂️ Paseo Urbano y Mirador
+                </span>
+              </div>
+              <h3 class="absolute bottom-3 left-4 right-4 font-serif text-lg font-bold text-white leading-snug">
+                Subida al Mirador de la Cruz de Rapamonteras
+              </h3>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <p class="text-xs text-caliza-800 leading-relaxed">
+                Paseo corto y sencillo dentro del propio casco urbano de Orce, ideal para subir andando tranquilamente. Desde lo alto del cerro se disfruta de una de las mejores vistas panorámicas sobre los tejados del pueblo, la Alcazaba de las Siete Torres, la vega y los relieves del Geoparque de Granada.
+              </p>
+              <div class="bg-olivo-50 border border-olivo-200 rounded-2xl p-3 text-xs text-olivo-900">
+                <strong>Recomendación:</strong> Subir a pie al atardecer con calzado cómodo; al estar dentro del pueblo, es un paseo accesible de pocos minutos.
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Cruz+de+Rapamonteras+Orce+Granada" target="_blank" rel="noopener noreferrer" class="w-full bg-terracota-600 hover:bg-terracota-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-xs">
+                <span>📍 Ver ubicación en Google Maps</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- 4. RUTAS DE SENDERISMO (3 RUTAS) -->
           <div class="space-y-3.5">
             <div class="flex items-center justify-between px-1">
               <h3 class="font-serif text-lg font-bold text-caliza-900">Rutas de Senderismo</h3>
@@ -1000,14 +1102,14 @@
             </div>
 
             ${RUTAS_DATA.map(ruta => `
-              <article class="bg-white rounded-3xl border border-caliza-200 p-4 shadow-xs space-y-3.5">
+              <article class="bg-white rounded-3xl border border-caliza-200 p-4 shadow-xs space-y-3">
                 <div>
                   <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
                     <span class="text-[10px] font-bold uppercase tracking-wider bg-olivo-100 text-olivo-800 px-2 py-0.5 rounded-md">${ruta.modalidad}</span>
                     <span class="text-[10px] font-bold uppercase tracking-wider bg-caliza-100 text-caliza-800 px-2 py-0.5 rounded-md">${ruta.tipo}</span>
                     <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">${ruta.dificultad}</span>
                   </div>
-                  <h4 class="font-serif text-lg font-bold text-caliza-900 leading-snug">${ruta.titulo}</h4>
+                  <h4 class="font-serif text-base font-bold text-caliza-900 leading-snug">${ruta.titulo}</h4>
                 </div>
 
                 <!-- Tabla técnica -->
@@ -1021,56 +1123,31 @@
                     <p class="text-xs font-bold text-caliza-900">${ruta.desnivel}</p>
                   </div>
                   <div>
-                    <p class="text-[10px] text-caliza-800/65 uppercase font-semibold">Altitud máx/mín</p>
+                    <p class="text-[10px] text-caliza-800/65 uppercase font-semibold">Altitud</p>
                     <p class="text-xs font-bold text-caliza-900">${ruta.altitud}</p>
                   </div>
                 </div>
 
-                <!-- Alerta específica de ruta -->
-                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-start gap-2">
+                <!-- Aviso importante -->
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 flex items-start gap-2">
                   <span class="text-sm leading-none mt-0.5">⚠️</span>
-                  <p class="text-xs text-amber-950 leading-relaxed font-medium">${ruta.alerta}</p>
+                  <p class="text-xs text-amber-950 leading-relaxed">${ruta.alerta}</p>
                 </div>
 
                 <p class="text-xs text-caliza-800/85 leading-relaxed">${ruta.descripcion}</p>
 
-                <!-- Botones Wikiloc y PDF -->
+                <!-- Botones Wikiloc y Descarga PDF -->
                 <div class="grid grid-cols-2 gap-2 pt-1">
                   <a href="${ruta.wikilocUrl}" target="_blank" rel="noopener noreferrer" class="bg-olivo-700 hover:bg-olivo-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition shadow-xs">
                     <span>🧭 Abrir en Wikiloc</span>
                   </a>
                   <button type="button" onclick="printRutaPdf('${ruta.id}')" class="bg-caliza-100 hover:bg-caliza-200 text-caliza-900 border border-caliza-300 text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-                    <span>📄 Ficha PDF</span>
+                    <span>📄 Descargar PDF</span>
                   </button>
                 </div>
               </article>
             `).join('')}
           </div>
-
-          <!-- 4. TRAIL Y CICLISMO: MIRADOR CRUZ DE RAPAMONTERAS -->
-          <section class="bg-white rounded-3xl border border-caliza-200 shadow-xs overflow-hidden">
-            <div class="relative h-44 w-full bg-gradient-to-br from-stone-800 via-amber-900 to-olivo-900">
-              <img src="fotos/cruz-rapamonteras.jpg" alt="Mirador de la Cruz de Rapamonteras en Orce" loading="lazy" onerror="handleImageFallback(this, 'fotos/cruz-rapamonteras.jpg')" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
-              <div class="absolute top-3 left-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider bg-terracota-600/90 text-white px-2.5 py-1 rounded-full">
-                  🚵‍♂️ Trail Running y Ciclismo de Montaña
-                </span>
-              </div>
-              <h3 class="absolute bottom-3 left-4 right-4 font-serif text-lg font-bold text-white leading-snug">
-                Ascenso al Mirador de la Cruz de Rapamonteras
-              </h3>
-            </div>
-
-            <div class="p-4 space-y-2.5">
-              <p class="text-xs text-caliza-800 leading-relaxed">
-                Enclave panorámico natural de referencia para deportistas y amantes de la bicicleta de montaña o el trail running. Su ascenso por pistas forestales ofrece algunas de las vistas más amplias y espectaculares sobre todo el casco histórico de Orce, la vega y los relieves del Geoparque de Granada.
-              </p>
-              <div class="bg-olivo-50 border border-olivo-200 rounded-2xl p-3 text-xs text-olivo-900">
-                <strong>Recomendación deportiva:</strong> Ideal para realizar a primera hora de la mañana o al atardecer, llevando hidratación suficiente y respetando las pistas forestales.
-              </div>
-            </div>
-          </section>
 
         </div>
       `;
@@ -1080,49 +1157,286 @@
       const ruta = RUTAS_DATA.find(r => r.id === rutaId);
       if (!ruta) return;
 
-      const sheet = document.getElementById('print-sheet');
-      sheet.classList.remove('hidden');
-      sheet.innerHTML = `
-        <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; color: #1f2937;">
-          <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #964730; font-weight: bold; margin-bottom: 4px;">
-            Descubre Orce · Geoparque de Granada · Ficha de Ruta
-          </p>
-          <h1 style="font-size: 22px; margin: 0 0 12px 0; color: #111827;">${ruta.titulo}</h1>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px;">
-            <tr style="background: #f3f4f6;">
-              <th style="border: 1px solid #d1d5db; padding: 8px;">Distancia</th>
-              <th style="border: 1px solid #d1d5db; padding: 8px;">Tipo</th>
-              <th style="border: 1px solid #d1d5db; padding: 8px;">Desnivel</th>
-              <th style="border: 1px solid #d1d5db; padding: 8px;">Altitud máx/mín</th>
-              <th style="border: 1px solid #d1d5db; padding: 8px;">Dificultad</th>
-              <th style="border: 1px solid #d1d5db; padding: 8px;">Tiempo est.</th>
-            </tr>
-            <tr>
-              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center; font-weight: bold;">${ruta.distancia}</td>
-              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.tipo}</td>
-              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.desnivel}</td>
-              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.altitud}</td>
-              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.dificultad}</td>
-              <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center;">${ruta.tiempo}</td>
-            </tr>
-          </table>
-          <div style="background: #fffbeb; border: 1px solid #f59e0b; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 13px;">
-            <strong>Aviso importante:</strong> ${ruta.alerta}
-          </div>
-          <h2 style="font-size: 15px; margin-bottom: 6px;">Descripción del recorrido</h2>
-          <p style="font-size: 13px; line-height: 1.5; margin-bottom: 14px;">${ruta.descripcion}</p>
-          <h2 style="font-size: 15px; margin-bottom: 6px;">Consejos prácticos</h2>
-          <p style="font-size: 13px; line-height: 1.5; margin-bottom: 14px;">${ruta.consejos}</p>
-          <p style="font-size: 11px; color: #4b5563; border-top: 1px solid #e5e7eb; padding-top: 8px;">
-            Enlace oficial del track GPS: ${ruta.wikilocUrl}
-          </p>
-        </div>
-      `;
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('No se pudo cargar el generador de PDF');
+        return;
+      }
 
-      window.print();
-      setTimeout(() => {
-        sheet.classList.add('hidden');
-      }, 400);
+      showToast('Generando ficha PDF con mapa...');
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageW = 210;
+      const margin = 14;
+      const contentW = pageW - margin * 2;
+
+      // 1. CABECERA EDITORIAL
+      doc.setFillColor(49, 63, 39); // Verde olivo oscuro
+      doc.rect(0, 0, pageW, 30, 'F');
+
+      doc.setTextColor(244, 246, 241);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.text('DESCUBRE ORCE · GEOPARQUE DE GRANADA · FICHA TÉCNICA Y MAPA DE RUTA', margin, 11);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(16);
+      const titleLines = doc.splitTextToSize(ruta.titulo, contentW);
+      doc.text(titleLines, margin, 20);
+
+      let y = 37;
+
+      // 2. TABLA DE DATOS TÉCNICOS (2 FILAS x 3 COLUMNAS)
+      const specs = [
+        { k: 'DISTANCIA', v: ruta.distancia },
+        { k: 'TIPO DE TRAZADO', v: ruta.tipo },
+        { k: 'DIFICULTAD / TIEMPO', v: `${ruta.dificultad} · ${ruta.tiempo}` },
+        { k: 'DESNIVEL ACUMULADO', v: ruta.desnivel },
+        { k: 'ALTITUD MÁX / MÍN', v: ruta.altitud },
+        { k: 'MODALIDAD', v: ruta.modalidad }
+      ];
+      const cellW = contentW / 3;
+      const cellH = 13;
+
+      specs.forEach((sp, i) => {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const cx = margin + col * cellW;
+        const cy = y + row * cellH;
+        doc.setFillColor(250, 248, 245);
+        doc.setDrawColor(212, 200, 180);
+        doc.rect(cx, cy, cellW, cellH, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(150, 71, 48);
+        doc.text(sp.k, cx + 3, cy + 4.8);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(38, 34, 28);
+        doc.text(sp.v, cx + 3, cy + 10.2);
+      });
+
+      y += cellH * 2 + 5;
+
+      // 3. MAPA CARTOGRÁFICO ESQUEMÁTICO CON TRAZADO GPS Y HITOS
+      const mapX = margin;
+      const mapY = y;
+      const mapW = contentW;
+      const mapH = 76;
+
+      // Fondo topográfico claro
+      doc.setFillColor(246, 244, 238);
+      doc.setDrawColor(180, 170, 155);
+      doc.setLineWidth(0.4);
+      doc.roundedRect(mapX, mapY, mapW, mapH, 3, 3, 'FD');
+
+      // Cuadrícula cartográfica UTM suave
+      doc.setDrawColor(225, 220, 208);
+      doc.setLineWidth(0.2);
+      for (let gx = mapX + 18; gx < mapX + mapW; gx += 18) {
+        doc.line(gx, mapY, gx, mapY + mapH);
+      }
+      for (let gy = mapY + 15; gy < mapY + mapH; gy += 15) {
+        doc.line(mapX, gy, mapX + mapW, gy);
+      }
+
+      // Curvas de nivel decorativas topográficas
+      doc.setDrawColor(214, 205, 188);
+      doc.setLineWidth(0.25);
+      doc.ellipse(mapX + mapW * 0.72, mapY + mapH * 0.32, 34, 18);
+      doc.ellipse(mapX + mapW * 0.72, mapY + mapH * 0.32, 22, 11);
+      doc.ellipse(mapX + mapW * 0.25, mapY + mapH * 0.72, 28, 14);
+
+      // Etiqueta superior del mapa + Rosa de los vientos (Norte)
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(mapX + 3, mapY + 3, 66, 6.5, 1.5, 1.5, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(49, 63, 39);
+      doc.text('MAPA ESQUEMÁTICO DEL RECORRIDO', mapX + 5, mapY + 7.3);
+
+      // Brújula Norte arriba derecha
+      const nx = mapX + mapW - 10;
+      const ny = mapY + 10;
+      doc.setFillColor(255, 255, 255);
+      doc.circle(nx, ny, 5.5, 'FD');
+      doc.setFontSize(7.5);
+      doc.setTextColor(181, 91, 64);
+      doc.text('N', nx - 1.4, ny - 1.2);
+      doc.setDrawColor(181, 91, 64);
+      doc.setLineWidth(0.5);
+      doc.line(nx, ny - 0.5, nx, ny + 3.5);
+
+      // Trazado de la ruta
+      const pts = ruta.mapa.puntos.map(p => ({
+        px: mapX + 12 + p.x * (mapW - 24),
+        py: mapY + 11 + p.y * (mapH - 22),
+        label: p.label,
+        hito: p.hito
+      }));
+
+      doc.setDrawColor(181, 91, 64); // Terracota ruta
+      doc.setLineWidth(1.3);
+      for (let i = 0; i < pts.length - 1; i++) {
+        doc.line(pts[i].px, pts[i].py, pts[i + 1].px, pts[i + 1].py);
+      }
+      if (ruta.mapa.circular && pts.length > 2) {
+        doc.setLineDashPattern([2, 1.5], 0);
+        doc.line(pts[pts.length - 1].px, pts[pts.length - 1].py, pts[0].px, pts[0].py);
+        doc.setLineDashPattern([], 0);
+      }
+
+      // Dibujar puntos y etiquetas
+      pts.forEach((pt, idx) => {
+        if (idx === 0) {
+          doc.setFillColor(66, 84, 53); // Verde salida
+          doc.circle(pt.px, pt.py, 2.6, 'F');
+        } else if (pt.hito) {
+          doc.setFillColor(181, 91, 64); // Terracota hito
+          doc.circle(pt.px, pt.py, 2.2, 'F');
+        } else {
+          doc.setFillColor(255, 255, 255);
+          doc.setDrawColor(181, 91, 64);
+          doc.circle(pt.px, pt.py, 1.6, 'FD');
+        }
+
+        if (pt.hito || idx === 0) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.2);
+          const lblW = doc.getTextWidth(pt.label) + 3;
+          let lx = pt.px + 3;
+          let ly = pt.py - 1.5;
+          if (lx + lblW > mapX + mapW - 3) lx = pt.px - lblW - 3;
+          if (ly < mapY + 12) ly = pt.py + 4.5;
+
+          doc.setFillColor(255, 255, 255);
+          doc.roundedRect(lx - 1, ly - 3.3, lblW, 4.6, 1, 1, 'F');
+          doc.setTextColor(38, 34, 28);
+          doc.text(pt.label, lx + 0.5, ly);
+        }
+      });
+
+      // Barra de escala y coordenadas en pie del mapa
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(mapX + 3, mapY + mapH - 9, mapW - 6, 6.5, 1.2, 1.2, 'F');
+      doc.setDrawColor(38, 34, 28);
+      doc.setLineWidth(0.6);
+      doc.line(mapX + 6, mapY + mapH - 5.5, mapX + 22, mapY + mapH - 5.5);
+      doc.line(mapX + 6, mapY + mapH - 6.8, mapX + 6, mapY + mapH - 4.2);
+      doc.line(mapX + 22, mapY + mapH - 6.8, mapX + 22, mapY + mapH - 4.2);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7);
+      doc.setTextColor(38, 34, 28);
+      doc.text(`Escala aprox. ${ruta.mapa.escala}`, mapX + 24.5, mapY + mapH - 4.7);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(85, 80, 72);
+      doc.text(`Inicio: ${ruta.coordenadasInicio}`, mapX + 68, mapY + mapH - 4.7);
+
+      y += mapH + 5;
+
+      // 4. PERFIL ALTIMÉTRICO COMPACTO
+      const profH = 22;
+      doc.setFillColor(250, 248, 245);
+      doc.setDrawColor(212, 200, 180);
+      doc.roundedRect(margin, y, contentW, profH, 2, 2, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(66, 84, 53);
+      doc.text('PERFIL DE ALTITUD', margin + 3, y + 4.8);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(90, 85, 78);
+      doc.text(`Destino: ${ruta.coordenadasDestino}`, margin + 45, y + 4.8);
+
+      const vals = ruta.mapa.perfil;
+      const minV = Math.min(...vals) - 5;
+      const maxV = Math.max(...vals) + 5;
+      const pLeft = margin + 6;
+      const pRight = margin + contentW - 6;
+      const pTop = y + 7;
+      const pBot = y + profH - 3;
+
+      doc.setDrawColor(85, 107, 69);
+      doc.setLineWidth(0.9);
+      for (let i = 0; i < vals.length - 1; i++) {
+        const x1 = pLeft + (i / (vals.length - 1)) * (pRight - pLeft);
+        const y1 = pBot - ((vals[i] - minV) / (maxV - minV)) * (pBot - pTop);
+        const x2 = pLeft + ((i + 1) / (vals.length - 1)) * (pRight - pLeft);
+        const y2 = pBot - ((vals[i + 1] - minV) / (maxV - minV)) * (pBot - pTop);
+        doc.line(x1, y1, x2, y2);
+      }
+
+      y += profH + 5;
+
+      // 5. AVISO DE SEGURIDAD Y ORIENTACIÓN
+      const alertLines = doc.splitTextToSize('AVISO IMPORTANTE: ' + ruta.alerta, contentW - 8);
+      const alertH = alertLines.length * 4.5 + 5;
+      doc.setFillColor(254, 243, 199);
+      doc.setDrawColor(245, 158, 11);
+      doc.roundedRect(margin, y, contentW, alertH, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(120, 53, 15);
+      doc.text(alertLines, margin + 4, y + 5.5);
+
+      y += alertH + 6;
+
+      // 6. DESCRIPCIÓN E ITINERARIO DETALLADO TRAMO A TRAMO
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(38, 34, 28);
+      doc.text('Descripción e itinerario detallado', margin, y);
+      y += 5;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.8);
+      doc.setTextColor(61, 55, 46);
+      const descLines = doc.splitTextToSize(ruta.descripcion, contentW);
+      doc.text(descLines, margin, y);
+      y += descLines.length * 4.3 + 3;
+
+      ruta.itinerario.forEach(paso => {
+        const pasoLines = doc.splitTextToSize('• ' + paso, contentW - 3);
+        doc.text(pasoLines, margin + 2, y);
+        y += pasoLines.length * 4.2 + 1.5;
+      });
+
+      y += 2;
+
+      // 7. EQUIPAMIENTO Y CONSEJOS PRÁCTICOS
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.setTextColor(38, 34, 28);
+      doc.text('Equipamiento y consejos prácticos', margin, y);
+      y += 4.8;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.8);
+      doc.setTextColor(61, 55, 46);
+      const consLines = doc.splitTextToSize(ruta.consejos, contentW);
+      doc.text(consLines, margin, y);
+      y += consLines.length * 4.3 + 5;
+
+      // 8. PIE DE PÁGINA CON ENLACE OFICIAL WIKILOC Y EMERGENCIAS 112
+      doc.setDrawColor(212, 200, 180);
+      doc.line(margin, 276, pageW - margin, 276);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(66, 84, 53);
+      doc.text('Track GPS oficial en Wikiloc:', margin, 281);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(37, 99, 235);
+      doc.textWithLink(ruta.wikilocUrl, margin + 41, 281, { url: ruta.wikilocUrl });
+
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(150, 71, 48);
+      doc.text('Emergencias: 112 · Información turística: Palacio de los Segura (Orce)', margin, 286.5);
+
+      doc.save(`${ruta.id}-orce.pdf`);
+      showToast('Ficha PDF descargada ✓');
     }
 
     // =========================================================================
